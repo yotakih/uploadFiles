@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const uploadOptions = {
+                // MVCの場合は '@Url.Action("UploadSingleFile", "Home")' とします
+                uploadUrl: '@Url.Page("/Index", "UploadSingleFile")', 
+                requiredDescriptions: [
+                    '@Html.Raw("注文書")',
+                    '@Html.Raw("請求書")',
+                ],
+                messages: {
+                    noFile: '@Html.Raw("【必須】ファイルを選択してください。")',
+                    fileTooLarge: '@Html.Raw("10MBを超えるファイルは送信できません。")',
+                    noDesc: '@Html.Raw("補足情報は必ず入力してください。")',
+                    duplicateDesc: '@Html.Raw("他のファイルと同じ補足情報は使用できません。")',
+                    networkError: '@Html.Raw("通信エラーが発生しました。画面を再読み込みします。")',
+                    missingRequired: '@Html.Raw("以下の指定されたファイルが不足しています: 【{0}】")',
+                }
+            };
+            UploadFiles.func.init(uploadOptions);
+        });
+    </script>
+}
+
+<div class="container mt-4">
+    <form id="mainForm" method="post" action="/Home/CompleteProcess">
+        <div id="file-input-container">
+            
+            <div class="file-group border p-3 mb-3 rounded">
+                <div class="mb-3">
+                    <label class="form-label">ファイル1</label>
+                    <input type="file" class="form-control target-file" accept=".pdf,.png,.jpg">
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">補足情報1</label>
+                    <input type="text" class="form-control target-desc" placeholder="ファイルに関する説明を入力">
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+
+            <div class="file-group border p-3 mb-3 rounded">
+                <div class="mb-3">
+                    <label class="form-label">ファイル2</label>
+                    <input type="file" class="form-control target-file" accept=".pdf,.png,.jpg">
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">補足情報2</label>
+                    <input type="text" class="form-control target-desc" placeholder="ファイルに関する説明を入力">
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+        </div>
+        @* 全体エラー表示用 *@
+        <div id="globalError" class="alert alert-danger d-none mb-3" role="alert"></div>
+        <button type="button" id="btnSubmitFiles" class="btn btn-primary">送信する</button>
+    </form>
+</div>
+
+@* 進捗モーダル *@
+<partial name="_ProgressModal" />
